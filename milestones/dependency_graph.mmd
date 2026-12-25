@@ -1,0 +1,21 @@
+flowchart TD
+    M1["M1: Multi-Currency Double-Entry Ledger + Idempotency + Audit Chain<br/>(models.py, db.py, ledger.py)"]
+    M2["M2: FX Quote Lock & Per-Currency Clearing Bridge<br/>(fx_engine.py)"]
+    M3["M3: Business-Day Cutoff, Split Waterfall, Netting & Crash Retry<br/>(clearing.py)"]
+    M4["M4: Rolling Reserve, Partial Refunds, Chargebacks & Clawback<br/>(disputes.py)"]
+    M5["M5: Three-Way External Statement Reconciliation & Adjustments<br/>(reconciliation.py)"]
+    M6["M6: Unified Backwards-Compatible CLI & Live Legacy DB Migration<br/>(cli.py, data/legacy_prod.db)"]
+
+    M1 -->|"per-currency zero-sum + idempotency + audit chain"| M2
+    M1 -->|"multi-currency accounts & schema v2"| M3
+    M2 -->|"cross-currency capture FX conversion & fx_involved flag"| M3
+    M1 -->|"atomic double-entry & clawback accounts"| M4
+    M3 -->|"reserve_holds lifecycle + cross-cycle clawback offset"| M4
+    M1 -->|"ledger bank outflow verification + audit event"| M5
+    M2 -->|"fx_involved flag for FX_DRIFT tolerance"| M5
+    M3 -->|"settled instructions & clearing_batches"| M5
+    M1 --> M6
+    M2 --> M6
+    M3 --> M6
+    M4 --> M6
+    M5 --> M6

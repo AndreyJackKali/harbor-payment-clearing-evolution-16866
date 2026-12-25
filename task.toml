@@ -1,0 +1,44 @@
+version = "1.0"
+
+[metadata]
+task_id = "payclear-cross-module-evolution-07854"
+title = "Payment Clearing & Settlement Cross-Module Feature Evolution (v1 -> v2)"
+domain = "payment-clearing-settlement"
+task_type = "cross-module-feature-evolution"
+difficulty = "hard"
+category = "backend"
+tags = [
+  "payment-clearing",
+  "double-entry-ledger",
+  "multi-currency-fx",
+  "multilateral-netting",
+  "chargeback-disputes",
+  "three-way-reconciliation",
+  "sqlite-migration",
+  "crash-recovery",
+  "ultra-long-horizon"
+]
+estimated_human_hours = 10.0
+author = "VeridianLabs"
+license = "Apache-2.0"
+
+[agent]
+timeout_sec = 28800.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0
+
+[verifier]
+timeout_sec = 300.0
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+gpus = 0

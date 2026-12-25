@@ -1,0 +1,48 @@
+{
+  "generated_at_utc": "2026-12-25T13:29:37Z",
+  "all_passed": true,
+  "checks": [
+    {
+      "id": "AC-01",
+      "name": "No reference solution or verifier files inside environment/",
+      "passed": true,
+      "details": "leaked=[]"
+    },
+    {
+      "id": "AC-02",
+      "name": "Built Docker image contains strictly v1 baseline (no v2 solution or grader tests)",
+      "passed": true,
+      "details": "file_count=15, leaked=[]"
+    },
+    {
+      "id": "AC-03",
+      "name": "Zero credentials, private keys, PII, or external runtime URLs",
+      "passed": true,
+      "details": "hits=[]"
+    },
+    {
+      "id": "AC-04",
+      "name": "instruction.md contains zero test oracle fixtures or solution leakage",
+      "passed": true,
+      "details": "leaked_tokens=[]"
+    },
+    {
+      "id": "AC-05",
+      "name": "Harbor task.toml enforces separate no-network verifier container",
+      "passed": true,
+      "details": "verified environment_mode='separate' and network_mode='no-network'"
+    },
+    {
+      "id": "AC-06",
+      "name": "Anti-gaming: stub modules fail verifier cleanly with reward=0",
+      "passed": true,
+      "details": "stub_reward=0"
+    },
+    {
+      "id": "AC-07",
+      "name": "Deterministic execution: repeated oracle runs yield identical audit chain hash",
+      "passed": true,
+      "details": "run1=2103636232d507bc..., run2=2103636232d507bc..."
+    }
+  ]
+}

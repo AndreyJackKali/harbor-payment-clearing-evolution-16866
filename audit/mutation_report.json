@@ -1,0 +1,280 @@
+{
+  "generated_at_utc": "2026-12-25T13:29:23Z",
+  "total_mutants": 24,
+  "killed": 24,
+  "survived": 0,
+  "mutation_score_pct": 100.0,
+  "total_duration_sec": 106.92,
+  "mutants": [
+    {
+      "id": "MUT-01",
+      "milestone": "M1",
+      "file": "payclear/models.py",
+      "description": "Use ROUND_HALF_UP instead of banker's rounding (ROUND_HALF_EVEN)",
+      "status": "KILLED",
+      "duration_ms": 3727.4,
+      "killing_tests": [
+        "FAILED ::test_m1_models_currency_and_bankers_rounding - AssertionError: asser...",
+        "FAILED ::test_m2_fx_conversion_minor_unit_exponent_and_clearing_bridge - Asse..."
+      ]
+    },
+    {
+      "id": "MUT-02",
+      "milestone": "M1",
+      "file": "payclear/models.py",
+      "description": "Set JPY minor units to 2 instead of 0 (breaks FX exponent scaling)",
+      "status": "KILLED",
+      "duration_ms": 3633.5,
+      "killing_tests": [
+        "FAILED ::test_m1_models_currency_and_bankers_rounding - assert 2 == 0",
+        "FAILED ::test_m2_fx_conversion_minor_unit_exponent_and_clearing_bridge - Asse..."
+      ]
+    },
+    {
+      "id": "MUT-03",
+      "milestone": "M1",
+      "file": "payclear/ledger.py",
+      "description": "Disable per-currency zero-sum balance check (allow cross-currency imbalance)",
+      "status": "KILLED",
+      "duration_ms": 3549.3,
+      "killing_tests": [
+        "FAILED ::test_m1_per_currency_zero_sum_and_imbalance_rejection - Failed: DID ..."
+      ]
+    },
+    {
+      "id": "MUT-04",
+      "milestone": "M1",
+      "file": "payclear/ledger.py",
+      "description": "Disable payload_hash conflict check on reused idempotency_key",
+      "status": "KILLED",
+      "duration_ms": 4422.8,
+      "killing_tests": [
+        "FAILED ::test_m1_idempotency_replay_and_payload_conflict - Failed: DID NOT RA..."
+      ]
+    },
+    {
+      "id": "MUT-05",
+      "milestone": "M1",
+      "file": "payclear/ledger.py",
+      "description": "Skip audit hash recomputation inside verify_audit_chain()",
+      "status": "KILLED",
+      "duration_ms": 4764.3,
+      "killing_tests": [
+        "FAILED ::test_m1_audit_hash_chain_tamper_detection - Failed: DID NOT RAISE <c..."
+      ]
+    },
+    {
+      "id": "MUT-06",
+      "milestone": "M1",
+      "file": "payclear/db.py",
+      "description": "Drop idempotency check in migrate_db (re-run migration twice)",
+      "status": "KILLED",
+      "duration_ms": 3650.7,
+      "killing_tests": [
+        "FAILED ::test_m1_migration_preserves_legacy_v1_balances_and_is_idempotent - s...",
+        "FAILED ::test_m6_cli_end_to_end_cross_module_workflow - subprocess.CalledProc..."
+      ]
+    },
+    {
+      "id": "MUT-07",
+      "milestone": "M2",
+      "file": "payclear/fx_engine.py",
+      "description": "Drop minor-unit exponent scaling (10**(quote-base)) in FX conversion",
+      "status": "KILLED",
+      "duration_ms": 4752.1,
+      "killing_tests": [
+        "FAILED ::test_m2_fx_conversion_minor_unit_exponent_and_clearing_bridge - Asse..."
+      ]
+    },
+    {
+      "id": "MUT-08",
+      "milestone": "M2",
+      "file": "payclear/fx_engine.py",
+      "description": "Invert FX spread direction (add spread instead of subtracting)",
+      "status": "KILLED",
+      "duration_ms": 4288.1,
+      "killing_tests": [
+        "FAILED ::test_m2_fx_conversion_minor_unit_exponent_and_clearing_bridge - payc...",
+        "FAILED ::test_m2_fx_expired_and_single_use_rejected - payclear.models.PayClea...",
+        "FAILED ::test_m5_three_way_reconciliation_all_classifications - payclear.mode...",
+        "FAILED ::test_m6_cli_end_to_end_cross_module_workflow - subprocess.CalledProc..."
+      ]
+    },
+    {
+      "id": "MUT-09",
+      "milestone": "M2",
+      "file": "payclear/fx_engine.py",
+      "description": "Skip FX quote TTL expiration check",
+      "status": "KILLED",
+      "duration_ms": 4461.0,
+      "killing_tests": [
+        "FAILED ::test_m2_fx_expired_and_single_use_rejected - Failed: DID NOT RAISE <..."
+      ]
+    },
+    {
+      "id": "MUT-10",
+      "milestone": "M2",
+      "file": "payclear/fx_engine.py",
+      "description": "Allow consumed single-use FX quote to be reused by a different idempotency_key",
+      "status": "KILLED",
+      "duration_ms": 3855.3,
+      "killing_tests": [
+        "FAILED ::test_m2_fx_expired_and_single_use_rejected - Failed: DID NOT RAISE <..."
+      ]
+    },
+    {
+      "id": "MUT-11",
+      "milestone": "M3",
+      "file": "payclear/clearing.py",
+      "description": "Treat 16:00:00Z exact cutoff as after-cutoff (off-by-one boundary)",
+      "status": "KILLED",
+      "duration_ms": 4576.7,
+      "killing_tests": [
+        "FAILED ::test_m3_business_day_cutoff_and_holiday_rollover - AssertionError: a..."
+      ]
+    },
+    {
+      "id": "MUT-12",
+      "milestone": "M3",
+      "file": "payclear/clearing.py",
+      "description": "Ignore configured holiday dates in _is_business_day",
+      "status": "KILLED",
+      "duration_ms": 4265.2,
+      "killing_tests": [
+        "FAILED ::test_m3_business_day_cutoff_and_holiday_rollover - AssertionError: a..."
+      ]
+    },
+    {
+      "id": "MUT-13",
+      "milestone": "M3",
+      "file": "payclear/clearing.py",
+      "description": "Truncate sub-merchant split share instead of round_half_even",
+      "status": "KILLED",
+      "duration_ms": 3970.5,
+      "killing_tests": [
+        "FAILED ::test_m3_split_waterfall_zero_penny_loss_and_multilateral_netting - a..."
+      ]
+    },
+    {
+      "id": "MUT-14",
+      "milestone": "M3",
+      "file": "payclear/clearing.py",
+      "description": "Fail to withhold post-cutoff future clearing_date payments during batch netting",
+      "status": "KILLED",
+      "duration_ms": 3883.4,
+      "killing_tests": [
+        "FAILED ::test_m3_split_waterfall_zero_penny_loss_and_multilateral_netting - a..."
+      ]
+    },
+    {
+      "id": "MUT-15",
+      "milestone": "M3",
+      "file": "payclear/clearing.py",
+      "description": "Skip maturing reserve_holds release in run_clearing_batch",
+      "status": "KILLED",
+      "duration_ms": 4130.0,
+      "killing_tests": [
+        "FAILED ::test_m3_split_waterfall_zero_penny_loss_and_multilateral_netting - a..."
+      ]
+    },
+    {
+      "id": "MUT-16",
+      "milestone": "M3",
+      "file": "payclear/clearing.py",
+      "description": "Skip clawback offset deduction in run_clearing_batch",
+      "status": "KILLED",
+      "duration_ms": 3825.6,
+      "killing_tests": [
+        "FAILED ::test_m4_partial_refunds_over_refund_and_cross_cycle_clawback - asser..."
+      ]
+    },
+    {
+      "id": "MUT-17",
+      "milestone": "M3",
+      "file": "payclear/clearing.py",
+      "description": "Ignore simulate_fail_after crash-recovery boundary in _execute_pending_instructions",
+      "status": "KILLED",
+      "duration_ms": 3928.9,
+      "killing_tests": [
+        "FAILED ::test_m3_crash_recovery_partial_batch_retry_no_double_payout - Assert..."
+      ]
+    },
+    {
+      "id": "MUT-18",
+      "milestone": "M4",
+      "file": "payclear/disputes.py",
+      "description": "Disable cumulative OverRefundError guard",
+      "status": "KILLED",
+      "duration_ms": 4045.8,
+      "killing_tests": [
+        "FAILED ::test_m4_partial_refunds_over_refund_and_cross_cycle_clawback - Faile..."
+      ]
+    },
+    {
+      "id": "MUT-19",
+      "milestone": "M4",
+      "file": "payclear/disputes.py",
+      "description": "Do not release proportional reserve holdback during partial refund",
+      "status": "KILLED",
+      "duration_ms": 4206.9,
+      "killing_tests": [
+        "FAILED ::test_m4_partial_refunds_over_refund_and_cross_cycle_clawback - asser..."
+      ]
+    },
+    {
+      "id": "MUT-20",
+      "milestone": "M4",
+      "file": "payclear/disputes.py",
+      "description": "Allow resolving an already-resolved chargeback (broken state machine)",
+      "status": "KILLED",
+      "duration_ms": 4652.3,
+      "killing_tests": [
+        "FAILED ::test_m4_chargeback_won_and_lost_lifecycle - Failed: DID NOT RAISE <c..."
+      ]
+    },
+    {
+      "id": "MUT-21",
+      "milestone": "M4",
+      "file": "payclear/disputes.py",
+      "description": "Skip clawback offset reversal when chargeback outcome is WON",
+      "status": "KILLED",
+      "duration_ms": 5006.1,
+      "killing_tests": [
+        "FAILED ::test_m4_chargeback_won_and_lost_lifecycle - AssertionError: assert -..."
+      ]
+    },
+    {
+      "id": "MUT-22",
+      "milestone": "M5",
+      "file": "payclear/reconciliation.py",
+      "description": "Misclassify FX_DRIFT within tolerance as AMOUNT_MISMATCH",
+      "status": "KILLED",
+      "duration_ms": 4906.5,
+      "killing_tests": [
+        "FAILED ::test_m5_three_way_reconciliation_all_classifications - AssertionErro..."
+      ]
+    },
+    {
+      "id": "MUT-23",
+      "milestone": "M5",
+      "file": "payclear/reconciliation.py",
+      "description": "Ignore duplicate external settlement rows (drop DUPLICATE_SETTLEMENT detection)",
+      "status": "KILLED",
+      "duration_ms": 5082.4,
+      "killing_tests": [
+        "FAILED ::test_m5_three_way_reconciliation_all_classifications - AssertionErro..."
+      ]
+    },
+    {
+      "id": "MUT-24",
+      "milestone": "M5",
+      "file": "payclear/reconciliation.py",
+      "description": "Skip MISSING_IN_BANK classification when settled instruction is absent from bank CSV",
+      "status": "KILLED",
+      "duration_ms": 4980.7,
+      "killing_tests": [
+        "FAILED ::test_m5_three_way_reconciliation_all_classifications - IndexError: l..."
+      ]
+    }
+  ]
+}

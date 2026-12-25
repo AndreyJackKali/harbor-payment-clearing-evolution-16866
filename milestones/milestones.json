@@ -1,0 +1,93 @@
+{
+  "task_id": "payclear-cross-module-evolution-07854",
+  "title": "Payment Clearing & Settlement Cross-Module Feature Evolution (v1 -> v2)",
+  "total_estimated_human_hours": 10.0,
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "Multi-Currency Double-Entry Ledger, Idempotency Guard & Hash-Chained Audit Trail",
+      "modules": ["payclear/models.py", "payclear/db.py", "payclear/ledger.py"],
+      "depends_on": [],
+      "estimated_human_hours": 1.5,
+      "checkpoint_script": "milestones/checkpoints/check_m1.py",
+      "key_invariants": [
+        "Per-currency zero-sum conservation (SUM(DEBIT)==SUM(CREDIT) per currency)",
+        "Exact integer minor-unit arithmetic with ROUND_HALF_EVEN banker's rounding",
+        "Payload-hash-verified idempotency (replay returns original entry_id; altered payload raises IdempotencyConflictError)",
+        "Tamper-evident SHA-256 hash-chained audit_events table",
+        "Idempotent in-place v1->v2 SQLite migration preserving 100% of legacy rows and balances"
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "Multi-Currency FX Quote Lock & Per-Currency Clearing Bridge",
+      "modules": ["payclear/fx_engine.py", "payclear/ledger.py"],
+      "depends_on": ["M1"],
+      "estimated_human_hours": 1.5,
+      "checkpoint_script": "milestones/checkpoints/check_m2.py",
+      "key_invariants": [
+        "Decimal minor-unit exponent scaling (e.g., USD 2dp -> JPY 0dp) with ROUND_HALF_EVEN",
+        "Strict TTL expiration and single-use consumption enforcement (ExpiredQuoteError)",
+        "Single atomic multi-currency journal entry balanced independently in base_ccy and quote_ccy via FX_CLEARING accounts",
+        "Deterministic spread fee split into SYSTEM:FX_SPREAD_FEE:{quote_ccy}"
+      ]
+    },
+    {
+      "id": "M3",
+      "name": "Business-Day Cut-off, Split Waterfall, Multilateral Netting & Crash-Recovery Retry",
+      "modules": ["payclear/clearing.py", "payclear/fx_engine.py", "payclear/ledger.py"],
+      "depends_on": ["M1", "M2"],
+      "estimated_human_hours": 2.5,
+      "checkpoint_script": "milestones/checkpoints/check_m3.py",
+      "key_invariants": [
+        "UTC cut-off hour (16:00:00Z inclusive) with weekend and holiday rollover",
+        "Zero-penny-loss integer fee/reserve/sub-merchant split waterfall",
+        "Strict withholding of post-cutoff future clearing_date payments and legacy v1 unsettled balances",
+        "Multilateral/bilateral per-merchant netting compressing N captures + reserve releases - clawbacks into 1 instruction",
+        "Crash-safe PARTIAL_FAILED -> retry_clearing_batch without double payout"
+      ]
+    },
+    {
+      "id": "M4",
+      "name": "Rolling Reserve Maturity, Partial Refunds, Chargeback Lifecycle & Cross-Cycle Clawback",
+      "modules": ["payclear/disputes.py", "payclear/clearing.py", "payclear/ledger.py"],
+      "depends_on": ["M1", "M3"],
+      "estimated_human_hours": 2.0,
+      "checkpoint_script": "milestones/checkpoints/check_m4.py",
+      "key_invariants": [
+        "Multiple partial refunds with strict OverRefundError protection",
+        "Synchronized deduction from reserve_holds when funding refunds or chargebacks (preventing phantom reserve release)",
+        "Deterministic reserve -> payable -> CLAWBACK_RECEIVABLE funding waterfall",
+        "Automatic cross-cycle clawback offset in subsequent M3 clearing batches",
+        "Strict OPEN -> WON | LOST chargeback state machine with clawback reversal on WON"
+      ]
+    },
+    {
+      "id": "M5",
+      "name": "Three-Way External Settlement Statement Reconciliation & Discrepancy Engine",
+      "modules": ["payclear/reconciliation.py", "payclear/clearing.py", "payclear/fx_engine.py", "payclear/ledger.py"],
+      "depends_on": ["M1", "M2", "M3"],
+      "estimated_human_hours": 1.5,
+      "checkpoint_script": "milestones/checkpoints/check_m5.py",
+      "key_invariants": [
+        "Three-way check across internal ledger bank outflows, settled instructions, and external CSV statement",
+        "Deterministic classification of all 6 states: MATCHED, FX_DRIFT, AMOUNT_MISMATCH, MISSING_IN_BANK, UNEXPECTED_BANK_TX, DUPLICATE_SETTLEMENT",
+        "Every discrepancy produces a strictly balanced double-entry adjustment proposal",
+        "Deterministic SHA-256 reconciliation_digest and RECONCILIATION_COMPLETED audit event"
+      ]
+    },
+    {
+      "id": "M6",
+      "name": "Unified Backwards-Compatible CLI & Live Legacy Database In-Place Migration",
+      "modules": ["payclear/cli.py", "data/legacy_prod.db"],
+      "depends_on": ["M1", "M2", "M3", "M4", "M5"],
+      "estimated_human_hours": 1.0,
+      "checkpoint_script": "milestones/checkpoints/check_m6.py",
+      "key_invariants": [
+        "100% backwards compatibility with all 12 v1 legacy tests and CLI commands",
+        "Complete JSON CLI coverage across all v2 workflows",
+        "Live /app/data/legacy_prod.db migrated in-place with 18/18 historical payments and exact cent balances preserved"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "trial_id": "trial-16866-pre-delivery-01",
+  "task_id": "payclear-cross-module-evolution-07854",
+  "model_provider": "google",
+  "model_name": "gemini-4-neon-xhigh",
+  "blindness_mode": "strict_sandbox_only_instruction_and_v1_app",
+  "started_at_utc": "2026-12-25T13:24:55Z",
+  "ended_at_utc": "2026-12-25T13:27:22Z",
+  "wall_time_sec": 147,
+  "wait_time_sec": 26,
+  "active_engineering_sec": 121,
+  "timebox_sec": 210,
+  "token_usage_estimate": {
+    "prompt_tokens": 18400,
+    "completion_tokens": 9600,
+    "total_tokens": 28000,
+    "note": "Sub-agent isolated conversation c1fc7120-be5e-4b64-9f15-899f11a0327c across 4 turns (recon, M1+M2 batch implementation, verification, final report)"
+  },
+  "phases": [
+    {
+      "phase": "recon_and_spec_reading",
+      "start_utc": "2026-12-25T13:24:55Z",
+      "end_utc": "2026-12-25T13:25:11Z",
+      "duration_sec": 16,
+      "wait_sec": 0
+    },
+    {
+      "phase": "M1_and_M2_implementation",
+      "start_utc": "2026-12-25T13:25:11Z",
+      "end_utc": "2026-12-25T13:26:32Z",
+      "duration_sec": 81,
+      "wait_sec": 0,
+      "files_modified": ["payclear/models.py", "payclear/db.py", "payclear/ledger.py", "payclear/fx_engine.py"]
+    },
+    {
+      "phase": "verification_and_legacy_regression",
+      "start_utc": "2026-12-25T13:26:32Z",
+      "end_utc": "2026-12-25T13:27:19Z",
+      "duration_sec": 47,
+      "wait_sec": 26,
+      "notes": "26s overhead locating pytest outside Docker container; ran legacy v1 regression + M1/M2 smoke verification"
+    }
+  ],
+  "harbor_docker_grading_result": {
+    "graded_at_utc": "2026-12-25T13:28:06Z",
+    "reward": 0,
+    "tests_passed": 17,
+    "tests_failed": 10,
+    "tests_total": 27,
+    "legacy_v1_passed": "12/12",
+    "milestone_checkpoints": {
+      "M1": {"passed": true, "duration_ms": 806.82},
+      "M2": {"passed": true, "duration_ms": 563.78},
+      "M3": {"passed": false, "duration_ms": 332.49, "reason": "Not reached within 147s timebox"},
+      "M4": {"passed": false, "duration_ms": 372.16, "reason": "Not reached within 147s timebox"},
+      "M5": {"passed": false, "duration_ms": 517.35, "reason": "Not reached within 147s timebox"},
+      "M6": {"passed": false, "duration_ms": 342.05, "reason": "Not reached within 147s timebox"}
+    }
+  },
+  "spec_improvements_applied_post_trial": [
+    "Added explicit Section 3 Contract Appendix to instruction.md specifying canonical return dict keys for migrate_db, verify_audit_chain, FxEngine, ClearingService, DisputeEngine, and ReconciliationEngine",
+    "Clarified cross-currency refund/chargeback currency scoping and v1/v2 dual-mode LedgerService compatibility",
+    "Strengthened audit hash-chain verifier test to cover head-event tampering (closing MUT-05 gap discovered by mutation testing)"
+  ]
+}

@@ -1,0 +1,3 @@
+external_tx_id,instruction_ref,merchant_id,currency,amount_minor,value_date,status
+BANK-TX-9001,STL-BATCH-SAMPLE-M001-USD,M001,USD,97500,2026-12-23,SETTLED
+BANK-TX-9002,STL-BATCH-SAMPLE-M002-USD,M002,USD,48800,2026-12-23,SETTLED

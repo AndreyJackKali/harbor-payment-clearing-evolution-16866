@@ -1,0 +1,53 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "milestone": "M1",
+      "started_at_utc": "2026-12-25T13:24:58Z",
+      "duration_ms": 460.82,
+      "passed": true,
+      "stdout": "{\"milestone\": \"M1\", \"passed\": true}",
+      "stderr": ""
+    },
+    {
+      "milestone": "M2",
+      "started_at_utc": "2026-12-25T13:24:59Z",
+      "duration_ms": 406.26,
+      "passed": true,
+      "stdout": "{\"milestone\": \"M2\", \"passed\": true}",
+      "stderr": ""
+    },
+    {
+      "milestone": "M3",
+      "started_at_utc": "2026-12-25T13:24:59Z",
+      "duration_ms": 417.17,
+      "passed": true,
+      "stdout": "{\"milestone\": \"M3\", \"passed\": true}",
+      "stderr": ""
+    },
+    {
+      "milestone": "M4",
+      "started_at_utc": "2026-12-25T13:25:00Z",
+      "duration_ms": 411.52,
+      "passed": true,
+      "stdout": "{\"milestone\": \"M4\", \"passed\": true}",
+      "stderr": ""
+    },
+    {
+      "milestone": "M5",
+      "started_at_utc": "2026-12-25T13:25:00Z",
+      "duration_ms": 453.73,
+      "passed": true,
+      "stdout": "{\"milestone\": \"M5\", \"passed\": true}",
+      "stderr": ""
+    },
+    {
+      "milestone": "M6",
+      "started_at_utc": "2026-12-25T13:25:00Z",
+      "duration_ms": 431.37,
+      "passed": true,
+      "stdout": "{\"milestone\": \"M6\", \"passed\": true}",
+      "stderr": ""
+    }
+  ]
+}
